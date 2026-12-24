@@ -203,7 +203,8 @@ def _(
             },
             {"name": "COMMENT", "value": " "},
             {"name": "STAT", "value": "TWO_DIM_POL"},
-            {"name": "Z_EFF", "value": obj.zeff},
+            # Z_EFF only if known
+            *([{"name": "Z_EFF", "value": obj.zeff}] if obj.zeff is not None else []),
             {"name": "BIN1TYPE", "value": "LINEAR  "},
             {"name": "BIN1NUM", "value": ns},
             {"name": "BIN1MIN", "value": np.min(obj.s)},
@@ -345,7 +346,8 @@ def _(
             },
             {"name": "COMMENT", "value": " "},
             {"name": "STAT", "value": "MULTIPOLE"},
-            {"name": "Z_EFF", "value": obj.zeff},
+            # Z_EFF only if known
+            *([{"name": "Z_EFF", "value": obj.zeff}] if obj.zeff is not None else []),
             {"name": "BIN1TYPE", "value": "LINEAR  "},
             {"name": "BIN1NUM", "value": ns},
             {"name": "BIN1MIN", "value": np.min(obj.s)},

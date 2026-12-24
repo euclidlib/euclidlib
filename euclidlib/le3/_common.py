@@ -68,15 +68,18 @@ def _get_hdu_data(hdu: fitsio.TableHDU) -> NDArray[Any]:
 
 def get_cosmology_from_header(
     header: fitsio.TableHDU, get_fiducial: bool = True
-) -> tuple[float, dict[str, float | None]]:
+) -> tuple[float | None, dict[str, float | None]]:
     """
     Extracts redshift and fiducial cosmology from a FITS header.
+    The redshift is ``None`` if ``Z_EFF`` is not in the header.
     """
     try:
         zeff = header["Z_EFF"]
     except KeyError:
-        warn("Effective redshift not specified in fits file header. Setting it to 0.")
-        zeff = 0.0
+        warn(
+            "Effective redshift not specified in fits file header. Setting it to None."
+        )
+        zeff = None
 
     fiducial_cosmology = {}
 
@@ -182,7 +185,7 @@ def read_and_reshape_covariance_matrix(
     path: str | PathLike[str],
     type: str,
     include_BAO: bool = False,
-) -> tuple[NDArray[Any], dict[str, NDArray[Any]], float, float]:
+) -> tuple[NDArray[Any], dict[str, NDArray[Any]], float | None, float]:
     """
     Read covariance matrix and reshape into blocks.
 
