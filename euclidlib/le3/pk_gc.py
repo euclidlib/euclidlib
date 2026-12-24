@@ -156,7 +156,8 @@ def _(
             {"name": "COMMENT", "value": "----------- Spectrum parameters ----------"},
             {"name": "COMMENT", "value": " "},
             {"name": "STAT", "value": "MULTIPOLES"},
-            {"name": "Z_EFF", "value": obj.zeff},
+            # Z_EFF only if known
+            *([{"name": "Z_EFF", "value": obj.zeff}] if obj.zeff is not None else []),
             {"name": "NBAR", "value": obj.nbar},
             {"name": "SN_VALUE", "value": obj.Psn},
             {"name": "SCALE", "value": "LINEAR  "},
@@ -279,9 +280,10 @@ def power_spectrum_multipole_mixing_matrix(
             zeff = header["MIXING_MATRIX"]["Z_EFF"]
         except KeyError:
             warn(
-                "Effective redshift not specified in FITS file header. Setting it to 0."
+                "Effective redshift not specified in FITS file header. "
+                "Setting it to None."
             )
-            zeff = 0.0
+            zeff = None
 
         Psn = header["MIXING_MATRIX"].get("SN_VALUE", None)
         nbar = (
